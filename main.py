@@ -20,12 +20,7 @@ MAX_CHARS = 200
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(LINE)
-
+    # Validate first: a bad line must never leave an entry file behind.
     problems = []
     if not 1 <= len(LINE) <= MAX_CHARS:
         problems.append(f"line is {len(LINE)} characters (must be 1-200)")
@@ -35,6 +30,11 @@ def main():
         for line in problems:
             print(f"main.py: {line}", file=sys.stderr)
         return 1
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as fh:
+        fh.write(LINE)
     print(f"main.py: wrote {target} ({len(LINE)} characters)")
     print(f"main.py: {LINE!r}")
     return 0
